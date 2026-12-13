@@ -237,6 +237,7 @@ install_extras() {
       pipewire-jack \
       alsa-utils \
       acpi \
+      dunst \
       xclip \
       unclutter \
       xwallpaper \
