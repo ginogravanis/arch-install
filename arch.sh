@@ -197,10 +197,10 @@ install_desktop_environment() {
 install_xorg() {
    pacman -S --noconfirm --needed \
       xorg-server \
-      xorg-drivers \
       xorg-xinit \
       xorg-xrandr \
       xorg-xsetroot \
+      nvidia-open \
       libxkbcommon \
       gnu-free-fonts \
       noto-fonts \
