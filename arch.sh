@@ -205,8 +205,7 @@ install_xorg() {
       gnu-free-fonts \
       noto-fonts \
       noto-fonts-emoji \
-      noto-fonts-extra \
-      libxkbcommon \
+      noto-fonts-extra
 }
 
 install_github_pkg() {
