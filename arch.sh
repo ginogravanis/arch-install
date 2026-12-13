@@ -353,8 +353,8 @@ setup_user() {
    rm -r /root/tmp
    chown "${username}:${username}" "/home/${username}/arch.sh"
 
-   passwd -d root
-   sed -ie "s|/root:.*|/root:/usr/bin/nologin|" /etc/passwd
+   passwd -l root
+   usermod -s /usr/bin/nologin root
 
    pacman -S --noconfirm --needed polkit
 
