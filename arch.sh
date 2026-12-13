@@ -208,8 +208,6 @@ install_xorg() {
       noto-fonts-emoji \
       noto-fonts-extra \
       libxkbcommon \
-
-   localectl set-x11-keymap de "" "" caps:ctrl_modifier
 }
 
 install_github_pkg() {
@@ -275,12 +273,21 @@ setup_locale() {
 }
 
 setup_tty() {
-   # Duplicate de-latin1 keyboard layout, but remap Caps lock to Ctrl
-   local keymapsdir="/usr/share/kbd/keymaps/i386/qwertz/"
-   gzip -cd "$keymapsdir/de-latin1.map.gz"            \
-      | sed -e "s/\(keycode\s*58 =\).*/\1 Control/"   \
-      | gzip > "$keymapsdir/de-latin1-nocapslock.map.gz"
-   echo "KEYMAP=de-latin1-nocapslock" > /etc/vconsole.conf
+   # remap capslock to ctrl for tty and x11
+   tee /etc/keyd/default.conf >>/dev/null <<'EOF'
+[ids]
+*
+
+[main]
+capslock = leftcontrol
+
+[altgr]
+, = 102nd
+. = S-102nd
+/ = G-102nd
+EOF
+   pacman -S --noconfirm --needed keyd
+   systemctl enable --now keyd
 
    # tty font
    pacman -S --noconfirm --needed terminus-font
