@@ -242,6 +242,7 @@ install_extras() {
       sxiv \
       redshift \
       xorg-xbacklight \
+      xorg-xset \
       firefox \
       slock \
       rclone\
